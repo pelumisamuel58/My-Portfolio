@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+        <!-- Hero/Header Section -->
+        <header class="hero">
+            <div class="container">
+                <h1>Hi!👋, I'm Pelumi</h1>
+                <p class="subtitle">Web Developer | Building Modern Websites</p>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>Hello! I'm a passionate web developer focused on creating responsive, user-friendly, and visually appealing websites. I enjoy working with modern technologies and frameworks to deliver high-quality digital experiences. My goal is to help businesses and individuals bring their ideas to life on the web.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Skills</h2>
+            <ul class="skills-list">
+                <li>HTML5 &amp; CSS3</li>
+                <li>JavaScript (ES6+)</li>
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Responsive Design</li>
+                <li>Git &amp; GitHub</li>
+                <li>UI/UX Principles</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects">
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>A modern, responsive portfolio website to showcase my work and skills. Built with HTML, CSS, and JavaScript.</p>
+                    <ul class="project-details">
+                        <li>Features a clean, mobile-first design.</li>
+                        <li>Includes smooth scrolling navigation and animated sections.</li>
+                        <li>Optimized for fast loading and SEO.</li>
+                    </ul>
+                    <div class="project-more" style="display:none;">
+                        <p>This project demonstrates my ability to create visually appealing and highly usable personal branding sites. It includes custom animations, accessibility best practices, and a contact form with validation.</p>
+                    </div>
+                    <a href="#" target="_blank"></a> <a href="https://github.com/pelumisamuel58" target="_blank">GitHub</a>
+                    <button class="read-more">Read More</button>
+                </div>
+                <div class="project-card">
+                    <h3>Task Manager App</h3>
+                    <p>A simple and intuitive task manager app for organizing daily activities. Built with React and Node.js.</p>
+                    <ul class="project-details">
+                        <li>Real-time task updates and notifications.</li>
+                        <li>User authentication and personalized dashboards.</li>
+                        <li>RESTful API backend with MongoDB.</li>
+                    </ul>
+                    <div class="project-more" style="display:none;">
+                        <p>Users can create, edit, and delete tasks, set deadlines, and receive reminders. The app is optimized for both desktop and mobile, and features a dark mode toggle.</p>
+                    </div>
+                    <a href="#" target="_blank"></a>  <a href="https://github.com/pelumisamuel58" target="_blank">GitHub</a>
+                    <button class="read-more">Read More</button>
+                </div>
+                <div class="project-card">
+                    <h3>Blog Platform</h3>
+                    <p>A full-featured blog platform with user authentication and content management. Built with Node.js and MongoDB.</p>
+                    <ul class="project-details">
+                        <li>Rich text editor for creating and editing posts.</li>
+                        <li>Commenting system and post categories.</li>
+                        <li>Admin dashboard for managing content and users.</li>
+                    </ul>
+                    <div class="project-more" style="display:none;">
+                        <p>Admins can manage users and posts, while readers can comment and share articles. The platform is secure, scalable, and supports markdown formatting for posts.</p>
+                    </div>
+                    <a href="#" target="_blank"></a> <a href="https://github.com/pelumisamuel58" target="_blank">GitHub</a>
+                    <button class="read-more">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <h2>Testimonials</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client A" class="testimonial-img">
+                    <blockquote>
+                        <p>"Pelumi is a talented developer who delivers quality work on time. Highly recommended!"</p>
+                        <cite>- Client A</cite>
+                    </blockquote>
+                </div>
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client B" class="testimonial-img">
+                    <blockquote>
+                        <p>"Great communication and attention to detail. My go-to web developer!"</p>
+                        <cite>- Client B</cite>
+                    </blockquote>
+                </div>
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Client C" class="testimonial-img">
+                    <blockquote>
+                        <p>"Creative solutions and fast delivery. Will work with Pelumi again!"</p>
+                        <cite>- Client C</cite>
+                    </blockquote>
+                </div>
+                <button class="testimonial-prev" aria-label="Previous testimonial">&#10094;</button>
+                <button class="testimonial-next" aria-label="Next testimonial">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // Simple testimonial slider
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const nextBtn = document.querySelector('.testimonial-next');
+    const prevBtn = document.querySelector('.testimonial-prev');
+    let current = 0;
+    function showSlide(idx) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === idx);
+        });
+    }
+    nextBtn.addEventListener('click', () => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+    });
+    prevBtn.addEventListener('click', () => {
+        current = (current - 1 + slides.length) % slides.length;
+        showSlide(current);
+    });
+    // Optional: auto-slide every 7s
+    setInterval(() => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+    }, 7000);
+
+    // Project Read More toggle
+    document.querySelectorAll('.read-more').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const card = this.closest('.project-card');
+            const more = card.querySelector('.project-more');
+            if (more.style.display === 'none' || more.style.display === '') {
+                more.style.display = 'block';
+                this.textContent = 'Show Less';
+            } else {
+                more.style.display = 'none';
+                this.textContent = 'Read More';
+            }
+        });
+    });
+
+    // WhatsApp contact form integration
+        const contactForm = document.querySelector('.contact-form');
+                if (contactForm) {
+                        contactForm.addEventListener('submit', function(e) {
+                                e.preventDefault();
+                                const name = document.getElementById('name').value.trim();
+                                const email = document.getElementById('email').value.trim();
+                                const message = document.getElementById('message').value.trim();
+                                const phone = '2349077944772';
+                                // Properly encode the message for URL
+                                const text = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMessage: ${message}`);
+                                const url = `https://wa.me/${phone}?text=${text}`;
+                                // Try to open WhatsApp
+                                const win = window.open(url, '_blank');
+                                if (!win) {
+                                        alert('Please allow popups or click the link below to send your message via WhatsApp.');
+                                        window.location.href = url;
+                                }
+                        });
+                }
+
+                // === Booking Form Submission to WhatsApp ===
+                (function() {
+                    const bookingForm = document.getElementById('bookingForm');
+                    if (!bookingForm) return; // no booking form on this page
+
+                    bookingForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        // scope queries to the form to avoid collisions
+                        const fullName = (bookingForm.querySelector('#fullName') || {}).value?.trim() || '';
+                        const bEmail = (bookingForm.querySelector('#email') || {}).value?.trim() || '';
+                        const bPhone = (bookingForm.querySelector('#phone') || {}).value?.trim() || '';
+                        const date = (bookingForm.querySelector('#date') || {}).value || '';
+                        const sessionType = (bookingForm.querySelector('#sessionType') || {}).value || '';
+                        const notes = (bookingForm.querySelector('#notes') || {}).value?.trim() || '';
+                        const selectedImage = (bookingForm.querySelector('#selectedImage') || {}).value || '';
+
+                        let message = `Hello! I would like to book a session.\n\n` +
+                                                    `Full Name: ${fullName}\n` +
+                                                    `Email: ${bEmail}\n` +
+                                                    `Phone: ${bPhone}\n` +
+                                                    `Preferred Date: ${date}\n` +
+                                                    `Session Type: ${sessionType}\n` +
+                                                    `Additional Notes: ${notes}`;
+
+                        if (selectedImage) {
+                            message += `\n\nThis is the Style I want:\n${selectedImage}`;
+                        }
+
+                        const encodedMessage = encodeURIComponent(message);
+                        const whatsappURL = `https://wa.me/2348108978369?text=${encodedMessage}`;
+                        const w = window.open(whatsappURL, '_blank');
+                        if (!w) {
+                            alert('Popup blocked — opening WhatsApp in the same tab.');
+                            window.location.href = whatsappURL;
+                        }
+                    });
+                })();
+    </script>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Me</h2>
+                <form class="contact-form" method="post" autocomplete="off">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:pelumisamuel58@gmail.com">pelumisamuel58@gmail.com</a></p>
+                <p><strong>GitHub:</strong> <a href="https://github.com/pelumisamuel58" target="_blank">pelumisamuel58</a></p>
+                <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/pelumi-samuel-olajide-180b82310" target="_blank">samuel pelumi olajide</a></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Olajide Pelumi Samuel. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+</body>
+</html>
